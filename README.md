@@ -1,58 +1,41 @@
-# Azure VM Terraform Project
+# Terraform Project
 
-This project provisions a virtual machine on Microsoft Azure using Terraform. Below are the instructions and details for setting up and running the Terraform configuration.
+This repository contains Terraform configuration files for provisioning infrastructure.
 
-## Prerequisites
+## Getting Started
 
-- An Azure account. You can create a free account [here](https://azure.microsoft.com/free/).
-- Terraform installed on your local machine. You can download it from [terraform.io](https://www.terraform.io/downloads.html).
-- Azure CLI installed and configured. You can install it from [here](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli).
+1. Install [Terraform](https://www.terraform.io/downloads.html).
+2. Initialize the project:
+    ```
+    terraform init
+    ```
+3. Review and apply the configuration:
+    ```
+    terraform plan
+    terraform apply
+    ```
 
-## Setup Instructions
+## Directory Structure
 
-1. **Clone the repository** (if applicable):
-   ```bash
-   git clone <repository-url>
-   cd azure-vm-terraform
-   ```
+- `main.tf` - Main Terraform configuration.
+- `variables.tf` - Input variables.
+- `outputs.tf` - Output values.
+- `README.md` - Project documentation.
 
-2. **Configure Azure Provider**:
-   - Open the `provider.tf` file and set your Azure subscription details.
+## Resources
 
-3. **Set Input Variables**:
-   - Open the `variables.tf` file and modify the variables as needed, such as VM name, resource group name, location, and size.
+- [Terraform Documentation](https://www.terraform.io/docs/)
 
-4. **Initialize Terraform**:
-   Run the following command to initialize the Terraform configuration:
-   ```bash
-   terraform init
-   ```
+## Azure CLI Setup
 
-5. **Plan the Deployment**:
-   To see what resources will be created, run:
-   ```bash
-   terraform plan
-   ```
+Before using Terraform with Azure, install and configure the Azure CLI:
 
-6. **Apply the Configuration**:
-   To create the resources defined in the configuration, run:
-   ```bash
-   terraform apply
-   ```
-
-   Confirm the action when prompted.
-
-## Outputs
-
-After the resources are created, Terraform will display output values defined in `outputs.tf`, such as the public IP address of the virtual machine and its resource ID.
-
-## Cleanup
-
-To remove all resources created by this configuration, run:
-```bash
-terraform destroy
-```
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+1. Download and install [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli).
+2. Login to your Azure account:
+    ```
+    az login
+    ```
+3. Set the desired subscription (optional):
+    ```
+    az account set --subscription "<SUBSCRIPTION_NAME_OR_ID>"
+    ```
